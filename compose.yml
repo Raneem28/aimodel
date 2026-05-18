@@ -1,0 +1,28 @@
+services:
+  frontend:
+    build: ./2-frontend
+    image: app-frontend
+    ports:
+      - "8080:80"
+    environment:
+      - API_URL=http://backend:80
+    depends_on:
+      - backend
+
+  backend:
+    build: ./3-backend
+    image: app-backend
+    ports:
+      - "5000:80"
+    environment:
+      - MODEL_API_BASE_URL=http://ai-model:80
+    depends_on:
+      - ai-model
+
+  ai-model:
+    build: ./4-ai-model-service
+    image: ai-model-service
+    environment:
+      - MODEL_FILENAME=house_price_prediction_model.joblib
+
+volumes: {}
